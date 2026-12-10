@@ -458,6 +458,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':registration_id' => $registration_id
                     ]);
 
+                    mongoQueue($pdo, 'upsert_registration', (int) $registration_id);
+
                     $pdo->commit();
 
                     header('Location: events.php?status=registered');

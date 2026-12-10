@@ -20,6 +20,8 @@ try {
 
     $stmt->execute([$code_hash]);
 
+    mongoQueue($pdo, 'upsert_invitation', (int) $pdo->lastInsertId());
+
     echo "Student Council Invitation Code Generated\n";
     echo "------------------------------------------\n";
     echo "Invitation Code: " . $invitation_code . "\n";

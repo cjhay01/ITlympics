@@ -310,6 +310,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'Updated event: ' . $eventName
                 );
 
+                mongoQueue($pdo, 'upsert_event', (int) $eventId);
+
                 redirectEvent('updated');
             }
 
@@ -356,6 +358,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $newEventId,
                 'Created event: ' . $eventName
             );
+
+            mongoQueue($pdo, 'upsert_event', $newEventId);
 
             redirectEvent('created');
 
@@ -421,6 +425,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $eventId,
                 'Deleted event: ' . $lockedEvent['event_name']
             );
+
+            mongoQueue($pdo, 'delete_event', $eventId);
 
             $pdo->commit();
 

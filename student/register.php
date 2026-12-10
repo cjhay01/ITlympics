@@ -135,6 +135,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $section
                     ]);
 
+                    mongoQueue($pdo, 'upsert_user', (int) $pdo->lastInsertId());
+
                     header('Location: index.php?registered=1');
                     exit;
 

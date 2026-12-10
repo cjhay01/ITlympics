@@ -132,6 +132,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         throw new Exception('Invitation code could not be consumed.');
                     }
 
+                    mongoQueue($pdo, 'upsert_user', (int) $user_id);
+                    mongoQueue($pdo, 'upsert_invitation', (int) $valid_code['invitation_id']);
+
                     $pdo->commit();
 
                     unset($_SESSION['admin_register_csrf']);

@@ -71,6 +71,8 @@ try {
         $section
     ]);
 
+    mongoQueue($pdo, 'upsert_user', (int) $pdo->lastInsertId());
+
     header('Location: ../student/index.php?registered=1');
     exit;
 

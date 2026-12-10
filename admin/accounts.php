@@ -171,6 +171,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
                     $stmt->execute([$next_status, $account['user_id']]);
 
+                    mongoQueue($pdo, 'upsert_user', (int) $account['user_id']);
+
                     auditLog(
                         $pdo,
                         'account_status_changed',
@@ -361,6 +363,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'Updated a ' . $form['role'] . ' account.'
                         );
 
+                        mongoQueue($pdo, 'upsert_user', $edit_id);
+
                         $_SESSION['account_flash'] = [
                             'type' => 'success',
                             'message' => 'Account updated successfully.'
@@ -397,13 +401,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             ]);
                         }
 
+                        $createdUserId = (int) $pdo->lastInsertId();
+
                         auditLog(
                             $pdo,
                             'account_created',
                             'Account',
-                            (int) $pdo->lastInsertId(),
+                            $createdUserId,
                             'Created a ' . $form['role'] . ' account.'
                         );
+
+                        mongoQueue($pdo, 'upsert_user', $createdUserId);
 
                         $_SESSION['account_flash'] = [
                             'type' => 'success',

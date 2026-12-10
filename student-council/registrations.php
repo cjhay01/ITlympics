@@ -135,6 +135,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             '. Remarks: ' . ($remarks !== '' ? $remarks : 'None')
                         );
 
+                        mongoQueue($pdo, 'upsert_registration', (int) $registration_id);
+
                         $pdo->commit();
 
                         header('Location: registrations.php?status=' . strtolower($decision));

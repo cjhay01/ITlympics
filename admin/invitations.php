@@ -73,13 +73,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         password_hash($plain_code, PASSWORD_DEFAULT)
                     ]);
 
+                    $invitationId = (int) $pdo->lastInsertId();
+
                     auditLog(
                         $pdo,
                         'invitation_generated',
                         'Invitation',
-                        (int) $pdo->lastInsertId(),
+                        $invitationId,
                         'Generated a student council invitation code that expires in ' . $expiry_options[$days] . '.'
                     );
+
+                    mongoQueue($pdo, 'upsert_invitation', $invitationId);
 
                     $_SESSION['invitation_code_plain'] = $plain_code;
                     $_SESSION['invitation_flash'] = [
@@ -117,6 +121,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             (int) $invitation_id,
                             'Revoked an unused student council invitation code.'
                         );
+
+                        mongoQueue($pdo, 'delete_invitation', (int) $invitation_id);
 
                         $_SESSION['invitation_flash'] = [
                             'type' => 'success',

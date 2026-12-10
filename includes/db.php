@@ -1,12 +1,15 @@
 <?php
 
+require_once __DIR__ . '/mongo.php';
+require_once __DIR__ . '/mongo_sync.php';
+
 $host = 'localhost';
 $dbname = 'itlympics_db';
 $username = 'root';
 $password = '';
 
 try {
-    $pdo = new PDO(
+    $pdo = new ItlympicsPDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
         $password,

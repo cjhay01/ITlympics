@@ -98,6 +98,8 @@ try {
         redirectCancellation('invalid');
     }
 
+    mongoQueue($pdo, 'upsert_registration', (int) $registrationId);
+
     $pdo->commit();
 
     redirectCancellation('success');

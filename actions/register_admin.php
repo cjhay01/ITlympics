@@ -93,6 +93,9 @@ try {
         throw new Exception('Invitation code could not be consumed.');
     }
 
+    mongoQueue($pdo, 'upsert_user', (int) $user_id);
+    mongoQueue($pdo, 'upsert_invitation', (int) $valid_code['invitation_id']);
+
     $pdo->commit();
 
     header('Location: ../student-council/index.php?registered=1');

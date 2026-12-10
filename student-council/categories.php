@@ -73,6 +73,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'Created category: ' . $category_name
                     );
 
+                    mongoQueue($pdo, 'upsert_category', $newCategoryId);
+
                     header('Location: categories.php?status=added');
                     exit;
 
@@ -153,6 +155,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         (int) $category_id,
                         'Deleted category: ' . $category['category_name']
                     );
+
+                    mongoQueue($pdo, 'delete_category', (int) $category_id);
 
                     $pdo->commit();
 

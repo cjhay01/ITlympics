@@ -96,13 +96,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     password_hash($password, PASSWORD_DEFAULT)
                 ]);
 
+                $createdUserId = (int) $pdo->lastInsertId();
+
                 auditLog(
                     $pdo,
                     'admin_account_created',
                     'Account',
-                    (int) $pdo->lastInsertId(),
+                    $createdUserId,
                     'First administrator account created.'
                 );
+
+                mongoQueue($pdo, 'upsert_user', $createdUserId);
 
                 unset($_SESSION['admin_setup_csrf']);
 
